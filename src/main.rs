@@ -19,6 +19,7 @@ fn main() {
 
     let mut echo_mode = false;
     let mut error_codes = true;
+    let mut cops_num = true;
 
     loop {
         let bytes = reader.read_until(b'\r', &mut buf).expect("failed to read");
@@ -212,7 +213,9 @@ fn main() {
             // Home data net
             b"AT+CREG?" => "\r\n+CREG: 2,1,\"1A2B\",\"0003C401\"\r\n\r\nOK\r\n",
             b"AT+CGREG?" => "\r\n+CGREG: 2,1,\"1A2B\",\"0003C401\"\r\n\r\nOK\r\n",
-            b"AT+CEREG?" => "\r\n+CEREG: 2,1,\"1A2B\",\"0003C401\"\r\n\r\nOK\r\n",
+            b"AT+CEREG?" => "\r\n+CEREG: 2,1,\"1A2B\",\"0003C401\",7\r\n\r\nOK\r\n",
+            // TAC (1A2B), 36-bit NR Cell ID (000003C401)
+            b"AT+C5GREG?" => "\r\n+C5GREG: 2,1,\"1A2B\",\"000003C401\",11\r\n\r\nOK\r\n",
             // Read Dynamic PDP Context Parameters for CID 1 (Context ID 1).
             // Single Stack IPv4 Connection
             b"AT+CGCONTRDP=1" => {
@@ -228,8 +231,23 @@ fn main() {
             b"AT+CPMS=\"SM\"" => "\r\n+CPMS: 0,30,0,30,0,30\r\n\r\nOK\r\n",
             b"AT+CPMS=\"ME\"" => "\r\n+CPMS: 0,100,0,100,0,100\r\n\r\nOK\r\n",
             // set the operator reporting format to numeric PLMN code.
-            b"AT+COPS=3,2" | b"AT+COPS=3,0" => "\r\nOK\r\n",
-            b"AT+COPS?" => "\r\n+COPS: 0,0,\"T-Mobile\",7\r\n\r\nOK\r\n",
+            b"AT+COPS=3,2" => {
+                cops_num = true;
+
+                "\r\nOK\r\n"
+            }
+            b"AT+COPS=3,0" => {
+                cops_num = false;
+
+                "\r\nOK\r\n"
+            }
+            b"AT+COPS?" => {
+                if cops_num {
+                    "\r\n+COPS: 0,2,\"310260\",7\r\n\r\nOK\r\n"
+                } else {
+                    "\r\n+COPS: 0,0,\"T-Mobile\",7\r\n\r\nOK\r\n"
+                }
+            }
             // Terminal equipment
             b"AT+CNMI=2,1,2,1,0" => "\r\nOK\r\n",
             // List sms messages
