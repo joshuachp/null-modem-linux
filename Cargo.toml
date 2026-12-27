@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 color-eyre = "0.6.5"
 eyre = "0.6.14"
+jiff = "1.1.1"
 tracing = "0.1.45"
 tracing-error = "0.2.1"
 tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
