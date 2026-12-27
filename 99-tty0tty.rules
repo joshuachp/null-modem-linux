@@ -1,0 +1,8 @@
+  SUBSYSTEM=="tty", KERNEL=="smd0", GROUP="dialout", MODE="0660"
+  SUBSYSTEM=="tty", KERNEL=="smd1", GROUP="dialout", MODE="0660"
+  SUBSYSTEM=="tty", KERNEL=="smd2", GROUP="dialout", MODE="0660"
+  SUBSYSTEM=="tty", KERNEL=="smd3", GROUP="dialout", MODE="0660"
+  SUBSYSTEM=="tty", KERNEL=="smd4", GROUP="dialout", MODE="0660"
+  SUBSYSTEM=="tty", KERNEL=="smd5", GROUP="dialout", MODE="0660"
+  SUBSYSTEM=="tty", KERNEL=="smd6", GROUP="dialout", MODE="0660"
+  SUBSYSTEM=="tty", KERNEL=="smd7", GROUP="dialout", MODE="0660"
